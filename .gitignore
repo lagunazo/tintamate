@@ -1,0 +1,22 @@
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+# Secretos y entornos (nunca se suben)
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+# Fuentes de trabajo y originales: viven en TINTAMATE_OS, no en la web publicada
+*.indd
+*.idml
+*.ai
+*.psd
+*.docx
+*.zip
+_borradores/
+node_modules/
+
+# Notas internas: no se publican
+NOTAS_INTERNAS.md

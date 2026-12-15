@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinta Mate · Estudio editorial | Del manuscrito al libro publicado</title>
+<meta name="description" content="Corrección de textos, diseño de interior y de portada, tapa dura, EPUB accesible, PDF interactivo y publicación en Amazon KDP. Estudio editorial en Argentina para autores de todo el mundo hispanohablante.">
+<meta name="theme-color" content="#f8f4ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tinta Mate · Del manuscrito al libro publicado">
+<meta property="og:description" content="Corrección, maquetación, portadas, tapa dura, EPUB accesible, PDF interactivo y Amazon KDP en un solo circuito.">
+<meta property="og:url" content="https://tintamate.com/">
+<meta property="og:image" content="https://tintamate.com/assets/img/og.jpg">
+<link rel="canonical" href="https://tintamate.com/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=36">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="gota" viewBox="329.7 94.4 181.7 319.4">
+      <path transform="matrix(1,0,0,-1,432.9915,308.4763)" d="M0 0C-10.872 13.406-24.89 13.11-40.351 16.141-41.958 16.456-51.128 19.116-51.62 18.81-56.956 6.803-61.655-4.447-59.19-17.959-55.149-40.113-31.909-52.297-11.088-43.9 6.956-36.622 12.301-15.166 0 0M34.324 102.591C19.127 88.714 13.752 84.38 4.961 64.969 1.853 58.107-2.931 48.123-5.119 41.199-5.332 40.525-5.508 39.862-5.447 39.143L2.417 39.859C7.769 51.223 11.859 64.26 18.219 75.072 23.987 84.878 33.853 90.471 41.989 98.014 48.425 87.557 54.564 76.381 59.716 65.214 63.186 57.693 67.083 48.864 69.26 40.907 78.358 7.646 64.906-28.446 36.474-47.607 34.053-49.239 17.453-58.673 16.011-57.411L25.409-41.784C33.772-24.94 37.352-11.563 31.002 6.931 28.243 14.967 22.019 22.716 27.743 31.216 29.543 33.89 33.238 35.188 31.947 39.364 30.525 43.966 15.722 46.882 11.242 47.003 10.71 43.675 15.396 44.178 17.776 42.813 21.965 40.409 19.035 39.164 16.124 38.069 4.216 33.591-25.425 33.839-37.753 37.335-41.848 38.497-47.806 40.487-40.677 43.388-36.34 45.153-26.799 46.069-21.882 46.522-20.577 46.643-11.659 46.226-11.649 47.721-11.979 48.18-12.27 48.343-12.828 48.439-19.764 49.638-40.763 46.976-47.871 44.862-60.641 41.064-58.564 34.202-47.806 29.664-38.381 25.689-27.115 25.49-17.262 22.548-1.572 17.863 13.674 7.596 18.727-8.684 29.428-43.168-4.917-58.913-7.809-89.654-7.995-91.625-6.561-93.137-6.398-95.331-5.984-100.919-10.736-105.29-15.695-101.761-17.984-100.132-18.725-97.52-18.335-94.816-18.183-93.754-17.481-93.158-17.383-92.435-16.21-83.732-22.898-70.99-28.555-64.559-34.429-57.882-45.534-55.964-53.524-51.389-71.143-41.301-85.792-23.046-91.47-3.52-103.333 37.27-80.856 69.518-62.229 103.195-47.076 130.593-32.309 156.612-21.337 186.157-17.937 195.315-15.295 204.736-11.871 213.883-11.012 214.076-10.936 213.203-10.705 212.675-8.899 208.546-8.085 203.428-6.626 199.113 4.408 166.473 19.806 135.497 37.867 106.257L37.721 105.171C36.574 104.357 35.358 103.535 34.324 102.591"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Pantalla de entrada: cae una gota de tinta -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__drop"><use href="#gota"/></svg>
+  <span class="loader__splash"></span>
+  <span class="loader__word"><b>tinta</b>mate</span>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Retícula visible, como en una página en InDesign -->
+<div class="grid-lines" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
+
+<header class="rail" id="nav">
+  <a href="#inicio" class="rail__logo" aria-label="Tinta Mate, inicio">
+    <svg><use href="#gota"/></svg>
+    <span><b>tinta</b>mate</span>
+  </a>
+  <nav class="rail__links" id="navLinks" aria-label="Principal">
+    <a href="#mas-casos">Casos</a>
+    <a href="#generos">Géneros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#packs">Packs</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto" class="rail__cta">Pide tu presupuesto</a>
+  </nav>
+  <button class="rail__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+
+
+<main>
+
+<!-- ============ INICIO ============ -->
+<section class="hb" id="inicio">
+  <div class="wrap hb__top">
+    <p class="eyebrow">Estudio editorial · Argentina</p>
+    <h1 class="hb__title">
+      <span class="hb__final"><span class="w"><span style="--n:0">Del</span></span> <span class="w"><span style="--n:1">manuscrito</span></span><br class="br-d"> <span class="w"><span style="--n:2">al</span></span> <span class="w"><span style="--n:3">libro</span></span> <span class="nw"><em>publicado<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C60 6 120 20 180 12s90-6 116 2"/></svg></em>.</span></span>
+    </h1>
+    <div class="hb__row">
+      <p class="hb__lead">Corrección, diseño de interior y de portada, tapa dura, EPUB accesible, PDF interactivo y publicación en Amazon KDP. Todo el proceso en un solo circuito y con un mismo criterio.</p>
+      <div class="hb__cta">
+        <a href="#contacto" class="btn btn--ink">Quiero publicar mi libro</a>
+        <a href="#trabajos" class="link-arrow">Ver trabajos →</a>
+      </div>
+    </div>
+    <p class="hb__proof"><span class="mk">+20 años</span> · +220 trabajos entregados · +140 clientes en seis países</p>
+  </div>
+  <div class="fanbox">
+    <div class="fan" id="fan"><span class="fan__label" id="fanLabel"></span></div>
+  </div>
+</section>
+
+<!-- ============ CINTA DE PORTADAS ============ -->
+<section class="cinta" id="cinta" aria-label="Algunas portadas">
+  <div class="marquee" data-speed="0.45"><div class="marquee__track" id="track1"></div></div>
+  <div class="marquee" data-speed="-0.35"><div class="marquee__track" id="track2"></div></div>
+</section>
+
+<!-- ============ VOCABULARIO ============ -->
+<div class="vocab" aria-hidden="true"><div class="vocab__track"><span>manuscrito</span> <span>galeradas</span> <span>colofón</span> <span>tirada</span> <span>raccord</span> <span>índice</span> <span>cubierta</span> <span>lomo</span> <span>sangrado</span> <span>folio</span> <span>epígrafe</span> <span>prólogo</span> <span>maqueta</span> <span>preimpresión</span> <span>ISBN</span> <span>manuscrito</span> <span>galeradas</span> <span>colofón</span> <span>tirada</span> <span>raccord</span> <span>índice</span> <span>cubierta</span> <span>lomo</span> <span>sangrado</span> <span>folio</span> <span>epígrafe</span> <span>prólogo</span> <span>maqueta</span> <span>preimpresión</span> <span>ISBN</span></div></div>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="sec manifiesto">
+  <div class="wrap manifiesto__grid">
+    <h2 class="reveal">Un libro bien hecho <span class="mk">no se nota</span>: <em>se </em><span class="nb"><em>lee</em>.</span></h2>
+    <div class="reveal" style="--d:.1s">
+      <p>Detrás de cada página cómoda hay decenas de decisiones invisibles: márgenes, comillas, cortes de palabra, el lomo exacto de una tapa dura o el orden de lectura de un ebook. <span class="tm">Tinta Mate</span> se ocupa de todas para que el autor se ocupe solo de escribir.</p>
+      <a href="#test" class="link-arrow">¿No sabes por dónde empezar? Haz el test →</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ MÁS CASOS: CARRUSEL ============ -->
+<section class="sec caso caso--alt casos" id="mas-casos" aria-roledescription="carrusel" aria-label="Más casos">
+  <div class="wrap">
+    <div class="casos__head">
+      <div class="casos__tabs" role="tablist" aria-label="Casos">
+        <button type="button" role="tab" id="tab-brujula" aria-controls="caso-brujula" aria-selected="true"><span class="casos__n">01</span><b>La brújula laboral</b><small>Libro, workbook y PDF interactivo</small></button>
+        <button type="button" role="tab" id="tab-caballeros" aria-controls="caso-caballeros" aria-selected="false" tabindex="-1"><span class="casos__n">02</span><b>Caballeros de San Antonio</b><small>Novela ilustrada de 400 páginas</small></button>
+        <button type="button" role="tab" id="tab-caos" aria-controls="caso-caos" aria-selected="false" tabindex="-1"><span class="casos__n">03</span><b>El regalo del caos</b><small>Portada e interior</small></button>
+        <button type="button" role="tab" id="tab-borracchia" aria-controls="caso-borracchia" aria-selected="false" tabindex="-1"><span class="casos__n">04</span><b>Carolina Borracchia</b><small>Tres libros maquetados</small></button>
+      </div>
+      <div class="casos__arrows">
+        <button type="button" class="casos__arrow" data-dir="-1" aria-label="Caso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="casos__arrow" data-dir="1" aria-label="Caso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="casos__viewport">
+      <div class="casos__track">
+
+        <article class="casos__slide caso__grid" role="tabpanel" id="caso-brujula" aria-labelledby="tab-brujula">
+          <div class="caso__text">
+            <p class="eyebrow">Caso · Libro, workbook y PDF interactivo</p>
+            <h2>La brújula laboral, <em>libro y </em><span class="nb"><em>cuaderno</em>.</span></h2>
+            <p>Un libro de orientación laboral y el cuaderno de trabajo que lo acompaña, con cinco bloques de ejercicios para revisar el presente laboral y armar un plan propio. Cada ejercicio tiene su espacio para responder, a mano en el impreso o en pantalla en el PDF interactivo, y una cordillera atraviesa el cuaderno con un marcador que avanza de bloque en bloque.</p>
+            <dl class="caso__specs">
+              <div><dt>Libro</dt><dd>6 × 9" para Amazon KDP y A5 para imprenta, interior en blanco y negro</dd></div>
+              <div><dt>Workbook</dt><dd>8,5 × 11", 40 páginas a color con ejercicios, tablas y rueda de valores</dd></div>
+              <div><dt>Interactivo</dt><dd>66 campos para escribir en pantalla, 82 opciones para marcar y 32 marcadores de navegación</dd></div>
+              <div><dt>Ediciones</dt><dd>Libro y cuaderno impresos, PDF interactivo y ebooks</dd></div>
+              <div><dt>Proceso</dt><dd>Dos líneas de diseño para que el autor eligiera y 34 versiones hasta el cierre</dd></div>
+            </dl>
+          </div>
+          <div class="caso__media caso__media--solo">
+            <figure class="caso__int flip" id="flipBrujula" style="--ar: 1000 / 710"
+              data-base="assets/img/casos/brujula/l" data-pad="2"
+              data-spreads="44,45;52,53;50,51;164,165;168,169;176,177;182,183;200,201;86,87;28,29">
+              <div class="flip__book" role="img" aria-label="La brújula laboral, libro: el interior pasa sus páginas">
+                <div class="flip__page flip__page--l"><img src="assets/img/casos/brujula/l44.webp" alt="" width="500" height="710" decoding="async" loading="lazy"></div>
+                <div class="flip__page flip__page--r"><img src="assets/img/casos/brujula/l45.webp" alt="" width="500" height="710" decoding="async" loading="lazy"></div>
+                <div class="flip__leaf" aria-hidden="true">
+                  <div class="flip__face flip__face--front flip__page--r"><img alt="" width="500" height="710"></div>
+                  <div class="flip__face flip__face--back flip__page--l"><img alt="" width="500" height="710"></div>
+                </div>
+              </div>
+              <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">pp. 44–45</b></figcaption>
+            </figure>
+            <div class="caso__libros caso__libros--2" role="group" aria-label="Elige qué interior hojear">
+              <button class="caso__libro" type="button" aria-pressed="true" data-titulo="La brújula laboral, libro" data-ar="1000 / 710" data-base="assets/img/casos/brujula/l" data-spreads="44,45;52,53;50,51;164,165;168,169;176,177;182,183;200,201;86,87;28,29">
+                <img src="assets/img/casos/brujula/libro_3d.webp" alt="" loading="lazy" decoding="async" width="760" height="1218">
+                <b>El libro</b><span>6 × 9" y A5 · blanco y negro</span>
+              </button>
+              <button class="caso__libro" type="button" aria-pressed="false" data-titulo="La brújula laboral, workbook" data-ar="1000 / 647" data-base="assets/img/casos/brujula/p" data-spreads="20,21;22,23;26,27;28,29;32,33;36,37;38,39;4,5;6,7;8,9;14,15;16,17">
+                <img src="assets/img/casos/brujula/workbook_3d.webp" alt="" loading="lazy" decoding="async" width="760" height="1111">
+                <b>El workbook</b><span>8,5 × 11" · 40 páginas a color</span>
+              </button>
+            </div>
+            <p class="caso__nota">Toca una portada para hojear su interior.</p>
+          </div>
+        </article>
+
+        <article class="casos__slide caso__grid" role="tabpanel" id="caso-caballeros" aria-labelledby="tab-caballeros" aria-hidden="true" inert>
+          <div class="caso__text">
+            <p class="eyebrow">Caso · Novela ilustrada</p>
+            <h2>La Orden de los Caballeros <em>de San </em><span class="nb"><em>Antonio</em>.</span></h2>
+            <p>Primera parte de una saga juvenil de caballería. Las ilustraciones del autor se convirtieron en láminas de apertura, enfrentadas a un título con filete ornamental en oro, y la caja de lectura se ajustó para que 400 páginas se lean cómodas de principio a fin.</p>
+            <dl class="caso__specs">
+              <div><dt>Formato</dt><dd>6 × 9" · 152 × 229 mm</dd></div>
+              <div><dt>Interior</dt><dd>400 páginas, 18 capítulos con láminas a color</dd></div>
+              <div><dt>Tipografía</dt><dd>Garamond Premier 12/16,5 y ornamentos en oro</dd></div>
+              <div><dt>Ediciones</dt><dd>Tapa blanda en Amazon KDP y ebook para Kindle</dd></div>
+            </dl>
+          </div>
+          <div class="caso__media caso__media--solo caso__media--ediciones">
+            <figure class="caso__int flip" id="flipCaballeros" style="--ar: 1000 / 750"
+              data-base="assets/img/casos/caballeros/p" data-pad="2"
+              data-spreads="12,13;14,15;30,31;42,43;46,47;50,51;70,71;76,77;2,3;6,7;8,9;10,11">
+              <div class="flip__book" role="img" aria-label="La Orden de los Caballeros de San Antonio: el interior pasa sus páginas y muestra la portadilla, el índice y las aperturas de capítulo con láminas a color">
+                <div class="flip__page flip__page--l"><img src="assets/img/casos/caballeros/p12.webp" alt="" width="500" height="750" decoding="async" loading="lazy"></div>
+                <div class="flip__page flip__page--r"><img src="assets/img/casos/caballeros/p13.webp" alt="" width="500" height="750" decoding="async" loading="lazy"></div>
+                <div class="flip__leaf" aria-hidden="true">
+                  <div class="flip__face flip__face--front flip__page--r"><img alt="" width="500" height="750"></div>
+                  <div class="flip__face flip__face--back flip__page--l"><img alt="" width="500" height="750"></div>
+                </div>
+              </div>
+              <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">pp. 12–13</b></figcaption>
+            </figure>
+            <figure class="caso__int lector" id="lectorCaballeros" hidden style="--ar: 1000 / 750"
+              data-base="assets/img/casos/caballeros/k"
+              data-pantallas="Portada|Portadilla|Lámina del capítulo II|Apertura del capítulo II|Texto del capítulo II|Texto del capítulo I">
+              <div class="lector__atril">
+                <div class="lector__aparato" role="img" aria-label="La Orden de los Caballeros de San Antonio en Kindle: portada, portadilla, una lámina a pantalla completa, la apertura del capítulo II y páginas de texto">
+                  <div class="lector__pantalla"><img src="assets/img/casos/caballeros/k1.webp" alt="" width="470" height="752" decoding="async" loading="lazy"></div>
+                </div>
+              </div>
+              <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">Portada</b></figcaption>
+            </figure>
+            <div class="caso__libros caso__libros--2" role="group" aria-label="Elige qué edición ver">
+              <button type="button" class="caso__libro" aria-pressed="true" data-vista="flipCaballeros">
+                <img src="assets/img/casos/caballeros/tapa_3d.webp" alt="" loading="lazy" decoding="async" width="760" height="1212">
+                <b>Tapa blanda</b><span>6 × 9" · 400 páginas</span>
+              </button>
+              <button type="button" class="caso__libro" aria-pressed="false" data-vista="lectorCaballeros">
+                <img src="assets/img/casos/caballeros/kindle_tableta.webp" alt="" loading="lazy" decoding="async" width="771" height="1134">
+                <b>Ebook Kindle</b><span>Texto adaptable y láminas a pantalla completa</span>
+              </button>
+            </div>
+            <p class="caso__nota">Toca una edición para verla por dentro.</p>
+          </div>
+        </article>
+
+        <article class="casos__slide caso__grid" role="tabpanel" id="caso-caos" aria-labelledby="tab-caos" aria-hidden="true" inert>
+          <div class="caso__text">
+            <p class="eyebrow">Caso · Portada e interior</p>
+            <h2>El regalo <em>del </em><span class="nb"><em>caos</em>.</span></h2>
+            <p>La portada parte de una idea del libro: el caos es una línea enredada que, al final, se ordena y se vuelve regalo. Ese trazo pasa al interior, donde cada capítulo abre con el regalo colgando del hilo, y una caja sobria sostiene 224 páginas de lectura.</p>
+            <dl class="caso__specs">
+              <div><dt>Autora</dt><dd>Erna Florencia Pauler</dd></div>
+              <div><dt>Formato</dt><dd>6 × 9" · 152 × 229 mm</dd></div>
+              <div><dt>Interior</dt><dd>224 páginas en blanco y negro, aperturas con el motivo de la tapa</dd></div>
+              <div><dt>Cubierta</dt><dd>Tapa, lomo y contratapa para Amazon KDP</dd></div>
+            </dl>
+          </div>
+          <div class="caso__media">
+            <figure class="caso__int flip" id="flipCaos" style="--ar: 1000 / 750"
+              data-base="assets/img/casos/caos/p" data-pad="3"
+              data-spreads="2,3;6,7;12,13;16,17;24,25;28,29;34,35;42,43;46,47;62,63;76,77;90,91">
+              <div class="flip__book" role="img" aria-label="El regalo del caos: el interior pasa sus páginas y muestra el índice, el prólogo y las aperturas de capítulo con el regalo colgando del hilo">
+                <div class="flip__page flip__page--l"><img src="assets/img/casos/caos/p002.webp" alt="" width="500" height="750" decoding="async" loading="lazy"></div>
+                <div class="flip__page flip__page--r"><img src="assets/img/casos/caos/p003.webp" alt="" width="500" height="750" decoding="async" loading="lazy"></div>
+                <div class="flip__leaf" aria-hidden="true">
+                  <div class="flip__face flip__face--front flip__page--r"><img alt="" width="500" height="750"></div>
+                  <div class="flip__face flip__face--back flip__page--l"><img alt="" width="500" height="750"></div>
+                </div>
+              </div>
+              <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">pp. 2–3</b></figcaption>
+            </figure>
+            <img class="caso__tapa caso__tapa--3d" src="assets/img/casos/caos/tapa_3d.webp" alt="El regalo del caos: libro con tapa roja y el hilo enredado que termina en un regalo" loading="lazy" decoding="async" width="760" height="1217">
+          </div>
+        </article>
+
+        <article class="casos__slide caso__grid" role="tabpanel" id="caso-borracchia" aria-labelledby="tab-borracchia" aria-hidden="true" inert>
+          <div class="caso__text">
+            <p class="eyebrow">Caso · Maquetación de interior</p>
+            <h2>Carolina Borracchia, <em>de libro en </em><span class="nb"><em>libro</em>.</span></h2>
+            <p>Tres libros sobre marca empleadora y talento, de 2017 a 2023, con el interior maquetado en el estudio. En Zona de confort cada error abre con su propio dibujo; Centennials suma los gráficos de su investigación, y La silla digital vacía acompaña los capítulos con ilustraciones.</p>
+            <dl class="caso__specs">
+              <div><dt>Libros</dt><dd>Zona de confort (2017), Centennials (2019) y La silla digital vacía (2023)</dd></div>
+              <div><dt>Formato</dt><dd>14 × 20 cm, interior en blanco y negro</dd></div>
+              <div><dt>Trabajo</dt><dd>Maquetación de los tres interiores y preimpresión de Zona de confort</dd></div>
+              <div><dt>Diseño</dt><dd>Portadas de otros diseñadores, con su crédito bajo cada una</dd></div>
+            </dl>
+          </div>
+          <div class="caso__media caso__media--solo">
+            <figure class="caso__int flip" id="flipZona" style="--ar: 1000 / 714"
+              data-base="assets/img/casos/borracchia/p" data-pad="3"
+              data-spreads="20,21;22,23;14,15;30,31;32,33;44,45;52,53;54,55;64,65;100,101;8,9;4,5">
+              <div class="flip__book" role="img" aria-label="Zona de confort: el interior pasa sus páginas">
+                <div class="flip__page flip__page--l"><img src="assets/img/casos/borracchia/p020.webp" alt="" width="500" height="714" decoding="async" loading="lazy"></div>
+                <div class="flip__page flip__page--r"><img src="assets/img/casos/borracchia/p021.webp" alt="" width="500" height="714" decoding="async" loading="lazy"></div>
+                <div class="flip__leaf" aria-hidden="true">
+                  <div class="flip__face flip__face--front flip__page--r"><img alt="" width="500" height="714"></div>
+                  <div class="flip__face flip__face--back flip__page--l"><img alt="" width="500" height="714"></div>
+                </div>
+              </div>
+              <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">pp. 20–21</b></figcaption>
+            </figure>
+            <div class="caso__libros" role="group" aria-label="Elige el libro que se hojea">
+              <button type="button" class="caso__libro" aria-pressed="true" data-base="assets/img/casos/borracchia/p" data-spreads="20,21;22,23;14,15;30,31;32,33;44,45;52,53;54,55;64,65;100,101;8,9;4,5" data-titulo="Zona de confort">
+                <img src="assets/img/casos/borracchia/zona_3d.webp" alt="Portada de Zona de confort" loading="lazy" decoding="async" width="560" height="879">
+                <b>Zona de confort</b><span>Portada y diseño: Tomás Ives</span>
+              </button>
+              <button type="button" class="caso__libro" aria-pressed="false" data-base="assets/img/casos/borracchia/c" data-spreads="14,15;8,9;20,21;26,27;36,37;38,39;40,41;42,43;50,51;72,73" data-titulo="Centennials">
+                <img src="assets/img/casos/borracchia/centennials_3d.webp" alt="Portada de Centennials" loading="lazy" decoding="async" width="560" height="867">
+                <b>Centennials</b><span>Portada: Marisol Lucero</span>
+              </button>
+              <button type="button" class="caso__libro" aria-pressed="false" data-base="assets/img/casos/borracchia/s" data-spreads="28,29;10,11;12,13;16,17;22,23;32,33;36,37;44,45;46,47;58,59" data-titulo="La silla digital vacía">
+                <img src="assets/img/casos/borracchia/silla_3d.webp" alt="Portada de La silla digital vacía" loading="lazy" decoding="async" width="560" height="891">
+                <b>La silla digital vacía</b><span>Portada: Marisol Lucero</span>
+              </button>
+            </div>
+            <p class="caso__nota">Toca una portada para hojear su interior.</p>
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASO: TAPA DURA ============ -->
+<section class="sec caso" id="tapa-dura">
+  <div class="wrap caso__grid">
+    <div class="caso__media" id="casoMedia">
+      <figure class="caso__int flip" id="flip" data-base="assets/img/casos/camino/p" data-pad="2" data-spreads="2,3;6,7;8,9;20,21;22,23;30,31;40,41;42,43;44,45;46,47;86,87;88,89">
+        <div class="flip__book" role="img" aria-label="El camino a ser padres: el interior pasa sus páginas y muestra cómo una línea punteada recorre el libro de capítulo en capítulo">
+          <div class="flip__page flip__page--l"><img src="assets/img/casos/camino/p02.webp" alt="" width="520" height="738" decoding="async"></div>
+          <div class="flip__page flip__page--r"><img src="assets/img/casos/camino/p03.webp" alt="" width="520" height="738" decoding="async"></div>
+          <div class="flip__leaf" aria-hidden="true">
+            <div class="flip__face flip__face--front flip__page--r"><img alt="" width="520" height="738"></div>
+            <div class="flip__face flip__face--back flip__page--l"><img alt="" width="520" height="738"></div>
+          </div>
+        </div>
+        <figcaption class="flip__trail" aria-hidden="true"><span class="flip__dot"></span><b class="flip__folio">pp. 2–3</b></figcaption>
+      </figure>
+      <img class="caso__tapa" src="assets/img/casos/camino_tapa.webp" alt="El camino a ser padres: libro de tapa dura, vista de tapa y lomo" loading="lazy" decoding="async" width="760" height="1157">
+    </div>
+    <div class="caso__text">
+      <p class="eyebrow reveal">Caso · Tapa dura</p>
+      <h2 class="reveal">El camino <em>a ser </em><span class="nb"><em>padres</em>.</span></h2>
+      <p class="reveal">Una bitácora familiar con fotografías, pensada para unos pocos ejemplares en tapa dura. El interior se diseñó a color, con aperturas en terracota y un hilo punteado que une los capítulos como un recorrido.</p>
+      <dl class="caso__specs reveal">
+        <div><dt>Formato</dt><dd>A5 · 148 × 210 mm</dd></div>
+        <div><dt>Interior</dt><dd>96 páginas a color, fotos en CMYK</dd></div>
+        <div><dt>Cubierta</dt><dd>Tapa dura: cartón, lomo, bisagra y vuelta calculados</dd></div>
+        <div><dt>Ediciones</dt><dd>Impresa, PDF interactivo y EPUB</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TU TIPO DE LIBRO ============ -->
+<section class="sec generos" id="generos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Por tipo de libro</p>
+      <h2 class="reveal">Cada género pide <em>otras </em><span class="nb"><em>soluciones</em>.</span></h2>
+      <p class="reveal">Un manual de 800 páginas, un devocional y un workbook no se diseñan igual. Abre el portafolio del tuyo: son libros reales, con lo que pedía cada uno.</p>
+    </header>
+    <div class="gen-grid deslizable">
+      <article class="gen reveal">
+        <p class="gen__lema">Libros listos para vender</p>
+        <h3>Amazon KDP</h3>
+        <p>Tapa blanda, tapa dura y Kindle con las medidas exactas de KDP. Más de 30 libros publicados, con su enlace a Amazon.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_amazon_kdp.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 3 MB</small></a>
+      </article>
+      <article class="gen reveal" style="--d:0.06s">
+        <p class="gen__lema">Libros que se consultan</p>
+        <h3>Académicos, jurídicos y técnicos</h3>
+        <p>Manuales, normativa, tesis e informes: el <i>Manual de Aduanas</i> (542 páginas), la <i>Legislación aduanera del Mercosur</i> (847) y una tesis doctoral de 704 páginas.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_libros_complejos.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 1,3 MB</small></a>
+      </article>
+      <article class="gen reveal" style="--d:0.12s">
+        <p class="gen__lema">Libros que edifican</p>
+        <h3>Religiosos y espirituales</h3>
+        <p>Devocionales, estudios bíblicos, oración y vida cristiana. Más de 40 títulos para una editorial cristiana de Europa, en español y en portugués.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_religiosos.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 2 MB</small></a>
+      </article>
+      <article class="gen reveal">
+        <p class="gen__lema">Libros para cuidarse</p>
+        <h3>Bienestar y crecimiento personal</h3>
+        <p>Emociones, maternidad, adicciones y cuidado personal: una trilogía, un mismo método en tres idiomas y un libro con sus seis cuadernos de taller.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_bienestar.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 2,6 MB</small></a>
+      </article>
+      <article class="gen reveal" style="--d:0.06s">
+        <p class="gen__lema">Libros para escribir adentro</p>
+        <h3>Workbooks y journals</h3>
+        <p>Cuadernos de ejercicios que acompañan a un libro, en papel y en PDF para completar en pantalla, como <i>La brújula laboral</i> y <i>Crea tu proyecto de vida</i>.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_workbooks.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 2,3 MB</small></a>
+      </article>
+      <article class="gen reveal" style="--d:0.12s">
+        <p class="gen__lema">Autores de Brasil</p>
+        <h3>Livros em português</h3>
+        <p>Capas, miolos y ebooks para autores brasileños: devocionales, yoga, arquitectura, negocios y colecciones de ebooks.</p>
+        <a class="gen__pdf" href="assets/pdf/tintamate_livros_brasil.pdf" target="_blank" rel="noopener">Ver el portafolio <small>PDF · 3,8 MB</small></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="sec servicios" id="servicios">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Servicios</p>
+      <h2 class="reveal">Todo lo que tu libro necesita, <em>en un mismo </em><span class="nb"><em>lugar</em>.</span></h2>
+    </header>
+    <div class="srv-grid deslizable">
+      <article class="srv reveal">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l6-2 22-22-4-4L10 34l-2 6Z"/><path d="M28 14l4 4"/></svg></span><span class="srv__n">01</span></div>
+        <h3>Corrección de textos</h3>
+        <p>Ortografía, puntuación, ortotipografía y estilo, en tres niveles. Pasadas sucesivas, de lo estructural a lo fino, con una ficha de criterios para cada libro.</p>
+        <ul><li>Documento corregido</li><li>Listado de cambios</li><li>Consultas al autor</li></ul>
+      </article>
+      <article class="srv reveal" style="--d:.06s">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12C19 8 11 8 5 10v28c6-2 14-2 19 2 5-4 13-4 19-2V10c-6-2-14-2-19 2Z"/><path d="M24 12v28"/></svg></span><span class="srv__n">02</span></div>
+        <h3>Diseño de interior</h3>
+        <p>Maquetación según género, formato (A5, 6×9", 16×23…) y destino. Márgenes, jerarquías y tipografía para leer cómodo, con revisión interna de pruebas antes de cada entrega.</p>
+        <ul><li>PDF para imprenta o KDP</li><li>Editables</li><li>Índices y tablas</li></ul>
+      </article>
+      <article class="srv reveal" style="--d:.12s">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="26" height="36" rx="1"/><path d="M12 6l-4 3v36l4-3"/><path d="M8 45h26"/></svg></span><span class="srv__n">03</span></div>
+        <h3>Portada, tapa blanda y tapa dura</h3>
+        <p>Concepto, tipografía e imagen que compiten en una librería y en la grilla de Amazon. Cubierta completa con lomo calculado y, en tapa dura, cartón, bisagra, ceja y vuelta.</p>
+        <ul><li>Tapa, lomo y contratapa</li><li>Tapa dura</li><li>Mockups 3D</li></ul>
+      </article>
+      <article class="srv reveal">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="40" rx="4"/><path d="M17 12h14M17 18h14M17 24h10"/><circle cx="24" cy="37" r="2"/></svg></span><span class="srv__n">04</span></div>
+        <h3>EPUB accesible</h3>
+        <p>Ebooks que respetan el diseño del impreso y cumplen la Ley Europea de Accesibilidad, vigente desde junio de 2025: metadatos de accesibilidad, textos alternativos y orden de lectura según EPUB Accessibility 1.1.</p>
+        <ul><li>EPUB validado</li><li>Normativa UE</li><li>Kindle</li></ul>
+      </article>
+      <article class="srv reveal" style="--d:.06s">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="2"/><path d="M14 16h12M14 22h20"/><rect x="14" y="28" width="12" height="7" rx="1"/><path d="M30 31l3 3 5-6"/></svg></span><span class="srv__n">05</span></div>
+        <h3>PDF interactivo y workbooks</h3>
+        <p>Índice navegable, enlaces, botones y campos para completar en pantalla. Ideal para cuadernos de trabajo, guías y libros que se leen en la computadora o en la tablet.</p>
+        <ul><li>Campos rellenables</li><li>Índice navegable</li><li>Enlaces y botones</li></ul>
+      </article>
+      <article class="srv reveal" style="--d:.12s">
+        <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36l-4 24H10L6 14Z"/><path d="M16 14a8 8 0 0 1 16 0"/><path d="M17 27c4 3 10 3 14 0"/></svg></span><span class="srv__n">06</span></div>
+        <h3>Publicación en Amazon KDP</h3>
+        <p>Archivos con las medidas exactas de KDP (sangrado, lomo según páginas, márgenes mínimos) y acompañamiento en la carga, los formatos de tapa y el ISBN.</p>
+        <ul><li>Tapa blanda y dura</li><li>Kindle</li><li>Asesoría</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORRECCIÓN: ANTES Y DESPUÉS ============ -->
+<section class="sec antes" id="antes">
+  <div class="wrap antes__grid">
+    <div class="antes__text">
+      <p class="eyebrow reveal">Corrección</p>
+      <h2 class="reveal">El mismo párrafo, <em>antes y </em><span class="nb"><em>después</em>.</span></h2>
+      <p class="reveal">Dos pasajes de <i>El alma parasitada</i>, de Javier Buteler Nuñez, tal como llegaron en el manuscrito y tal como se publicaron. Arrastra la barra: la voz del autor sigue ahí, cambia lo que la entorpecía.</p>
+      <ol class="notas reveal" id="notas">
+        <li data-n="1"><b>«don», en minúscula.</b> «Don Juan» pasa a «don Juan»: es un tratamiento, no parte del nombre.</li>
+        <li data-n="2"><b>Frases cortadas.</b> «introduce. Un pensamiento» y «familiar. Una voz» eran una sola idea: ahora se leen de un tirón.</li>
+        <li data-n="3"><b>Comillas y cursivas.</b> Las “ ” pasan a « », el sistema de todo el libro, y <i>wetiko</i>, voz de otra lengua, va en cursiva.</li>
+        <li data-n="4"><b>Comas según la sintaxis.</b> Entra la del conector («Por eso, Levy») y salen las que partían la frase.</li>
+      </ol>
+      <div class="mas-corr reveal">
+        <p class="mas-corr__t">Otros manuscritos, otros problemas</p>
+        <ul>
+          <li><b>Deja de intentar ser alguien.</b> Bloques repetidos en capítulos seguidos y términos que cambiaban de nombre: se cerró el montaje sin tocar la voz.</li>
+          <li><b>Arbórea.</b> Dos libros en uno y mucha prosa escrita con IA: se separó el ensayo del plan y se reescribió con frases propias.</li>
+          <li><b>La brújula laboral.</b> La promesa del libro llegaba recién en el capítulo 5: se adelantó, y se unificaron cifras y comillas.</li>
+        </ul>
+        <a class="gen__pdf" href="assets/pdf/tintamate_correccion.pdf" target="_blank" rel="noopener">Ver el portafolio de corrección <small>PDF · 0,5 MB</small></a>
+      </div>
+    </div>
+    <div class="compare reveal" id="compare" style="--pos:50%">
+      <div class="page page--word" aria-hidden="true">
+        <div class="word-bar"><i></i><i></i><i></i><span>El_alma_parasitada.docx</span></div>
+        <div class="word-body">
+          <p>En uno de sus pasajes más inquietantes, Castaneda relata cómo <span class="err" data-n="1">Don Juan</span> le revela que la mente humana no es completamente humana. Que nuestros pensamientos, nuestras reacciones automáticas, incluso nuestras emociones más arraigadas, no provienen enteramente de nosotros. Hay algo que las <span class="err" data-n="2">introduce. Un</span> pensamiento ajeno que se disfraza de <span class="err" data-n="2">familiar. Una</span> voz que ha aprendido a hablar como si fuera la nuestra. <span class="err" data-n="3"><span class="q">“</span>Los voladores nos dieron su mente<span class="q">”</span></span>, dice <span class="err" data-n="1">Don Juan</span>, sin dramatismo, pero con la contundencia de quien ha visto demasiado.</p>
+          <p class="w-corte">[…]</p>
+          <p>Pero ver no basta. Porque el <span class="err" data-n="3">wetiko</span> también puede disfrazarse de despertar. Puede volverse ego espiritual, paranoia mística, narcisismo esotérico. Puede usar el lenguaje de la luz para perpetuar la sombra. <span class="err" data-n="4">Por eso Levy</span> insiste en una práctica doble: <span class="err" data-n="4">ver, y luego</span> compartir lo visto con otros. La conciencia aislada se fragmenta. La conciencia <span class="err" data-n="4">compartida, cura.</span></p>
+        </div>
+      </div>
+      <div class="page page--book" aria-hidden="true">
+        <div class="word-bar word-bar--libro"><span>El alma parasitada · texto publicado</span></div>
+        <div class="word-body">
+          <p>En uno de sus pasajes más inquietantes, Castaneda relata cómo <span class="fix" data-n="1">don Juan</span> le revela que la mente humana no es completamente humana. Que nuestros pensamientos, nuestras reacciones automáticas, incluso nuestras emociones más arraigadas, no provienen enteramente de nosotros. Hay algo que las <span class="fix" data-n="2">introduce: un</span> pensamiento ajeno que se disfraza de <span class="fix" data-n="2">familiar, una</span> voz que ha aprendido a hablar como si fuera la nuestra. <span class="fix" data-n="3"><span class="q">«</span>Los voladores nos dieron su mente<span class="q">»</span></span>, dice <span class="fix" data-n="1">don Juan</span>, sin dramatismo, pero con la contundencia de quien ha visto demasiado.</p>
+          <p class="w-corte">[…]</p>
+          <p>Pero ver no basta. Porque el <i class="fix" data-n="3">wetiko</i> también puede disfrazarse de despertar. Puede volverse ego espiritual, paranoia mística, narcisismo esotérico. Puede usar el lenguaje de la luz para perpetuar la sombra. <span class="fix" data-n="4">Por eso, Levy</span> insiste en una práctica doble: <span class="fix" data-n="4">ver y luego</span> compartir lo visto con otros. La conciencia aislada se fragmenta. La conciencia <span class="fix" data-n="4">compartida cura.</span></p>
+        </div>
+      </div>
+      <div class="compare__handle" aria-hidden="true"><span>⟷</span></div>
+      <input type="range" min="0" max="100" value="50" class="compare__range" id="compareRange" aria-label="Comparar dos pasajes de El alma parasitada: manuscrito y texto publicado">
+      <span class="compare__tag tag-l">Manuscrito</span><span class="compare__tag tag-r">Publicado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRABAJOS ============ -->
+<section class="sec trabajos" id="trabajos">
+  <div class="wrap">
+    <header class="sec-head sec-head--row">
+      <div>
+        <p class="eyebrow reveal">Trabajos</p>
+        <h2 class="reveal">Libros reales, <em>autores </em><span class="nb"><em>reales</em>.</span></h2>
+      </div>
+      <div class="filters reveal" role="tablist" aria-label="Filtrar trabajos">
+        <button class="filter is-on" data-f="todos" role="tab" aria-selected="true">Todos</button>
+        <button class="filter" data-f="tapas" role="tab" aria-selected="false">Portadas</button>
+        <button class="filter" data-f="interior" role="tab" aria-selected="false">Interiores</button>
+        <button class="filter" data-f="kindle" role="tab" aria-selected="false">Kindle</button>
+      </div>
+    </header>
+    <div class="gallery" id="gallery"></div>
+    <p class="trabajos__todos" id="masBox"><button type="button" class="btn btn--line" id="masTrabajos" aria-controls="gallery" aria-expanded="false">Ver todos los trabajos</button></p>
+    <div class="amz reveal">
+      <div class="amz__head">
+        <h3>Publicados en <em>Amazon</em></h3>
+        <p>Toca una tapa para ver el libro en la tienda.</p>
+      </div>
+      <ul class="amz__fila" aria-label="Libros publicados en Amazon">
+        <li><a href="https://www.amazon.com/dp/8409959437" target="_blank" rel="noopener"><img src="assets/img/tapas/valbuena.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>La brújula laboral</b><span>Carlos V. Balaguer</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0HTKL4QCF" target="_blank" rel="noopener"><img src="assets/img/tapas/caballeros.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>La Orden de los Caballeros de San Antonio</b><span>Regis Splendor</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0HMF7F7YC" target="_blank" rel="noopener"><img src="assets/img/tapas/arborea.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Arbórea</b><span>Marcelo Mario Cámpora</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0HJ3FZLC7" target="_blank" rel="noopener"><img src="assets/img/tapas/alma.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>El alma parasitada</b><span>Javier Buteler Nuñez</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0FKTHGXX4" target="_blank" rel="noopener"><img src="assets/img/tapas/jair.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>La evolución del liderazgo</b><span>Jair Arango Galindo</span></a></li>
+        <li><a href="https://www.amazon.com/dp/3000825215" target="_blank" rel="noopener"><img src="assets/img/tapas/alcohol.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Deja el alcohol y vuélvete poderoso</b><span>Inés Díaz</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0FH7G3DMT" target="_blank" rel="noopener"><img src="assets/img/tapas/fain.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Constelaciones transindividuales</b><span>Dr. Eduardo Fain</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0GCJ973MZ" target="_blank" rel="noopener"><img src="assets/img/tapas/plagas.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Plagas sin miedo</b><span>AiAgro Tech</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0FV1ZSWQW" target="_blank" rel="noopener"><img src="assets/img/tapas/tierrabrava.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Tierra brava</b><span>AiAgro Tech</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0GTXG1XQG" target="_blank" rel="noopener"><img src="assets/img/tapas/bohorquez.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Conectar para crecer</b><span>Jessica Bohorquez</span></a></li>
+        <li><a href="https://www.amazon.com/dp/1739749650" target="_blank" rel="noopener"><img src="assets/img/tapas/moreno.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Maternar en plural</b><span>Carmen Moreno y Carlota Caldés</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0FJSPWYMZ" target="_blank" rel="noopener"><img src="assets/img/tapas/buteler.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>La tierra poética sana las heridas</b><span>Javier Buteler Nuñez</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0DW3R2BRQ" target="_blank" rel="noopener"><img src="assets/img/tapas/juanita.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Juanita en el cosmos</b><span>Davinia Hatchuell</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B0CLGHS21Z" target="_blank" rel="noopener"><img src="assets/img/tapas/maison.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>El trabajo en la pospandemia</b><span>Pablo Maison</span></a></li>
+        <li><a href="https://www.amazon.com/dp/B084G86L97" target="_blank" rel="noopener"><img src="assets/img/tapas/ciro.webp" alt="" loading="lazy" decoding="async" width="560" height="840"><b>Cartas a Lúcida</b><span>Gilberto Ciro</span></a></li>
+      </ul>
+    </div>
+    <p class="trabajos__more reveal">¿Quieres ver más? <a href="https://www.behance.net/tintamate" target="_blank" rel="noopener">Portafolio completo en Behance ↗</a></p>
+  </div>
+</section>
+
+
+<!-- ============ PROCESO ============ -->
+<section class="sec proceso" id="proceso">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Proceso</p>
+      <h2 class="reveal">Cinco pasos, <em>cero </em><span class="nb"><em>sorpresas</em>.</span></h2>
+    </header>
+    <div class="steps" id="steps">
+      <svg class="steps__line" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true"><path id="stepsPath" d="M2 0V1000"/></svg>
+      <ol>
+        <li class="step reveal"><span class="step__n">01</span><div><h3>Diagnóstico y presupuesto</h3><p>Lectura del manuscrito, qué necesita y un presupuesto claro, con calendario y entregables. Sin cargo.</p></div></li>
+        <li class="step reveal"><span class="step__n">02</span><div><h3>Corrección</h3><p>Pasadas sucesivas, de lo estructural a lo ortotipográfico, con una ficha de criterios del libro y las consultas resueltas con el autor.</p></div></li>
+        <li class="step reveal"><span class="step__n">03</span><div><h3>Diseño de interior y portada</h3><p>Propuesta de estilo, portada y maqueta completa. Las plantillas por género se adaptan a cada libro, no al revés.</p></div></li>
+        <li class="step reveal"><span class="step__n">04</span><div><h3>Revisión de pruebas</h3><p>Antes de cada envío, una revisión interna de cortes, viudas, índices y folios. Al autor solo le queda leer.</p></div></li>
+        <li class="step reveal"><span class="step__n">05</span><div><h3>Entrega y publicación</h3><p>PDF para imprenta o KDP, EPUB accesible, PDF interactivo si corresponde y editables. Si el libro va a Amazon, la carga se hace paso a paso.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKS ============ -->
+<section class="sec packs" id="packs">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Packs</p>
+      <h2 class="reveal">Elige cómo quieres <span class="nb"><em>publicar</em>.</span></h2>
+      <p class="reveal sec-sub">El presupuesto final depende de la extensión y de la complejidad del libro, y llega sin cargo.</p>
+    </header>
+    <div class="pack-grid">
+      <article class="pack reveal" data-pack="Esencial">
+        <p class="pack__tag">Para empezar</p>
+        <h3>Esencial</h3>
+        <p class="pack__desc">Para autores que ya tienen la portada o que solo necesitan el interior.</p>
+        <ul>
+          <li>Maquetación del interior para impreso <b>o</b> ebook</li>
+          <li>Tipografías con licencia comercial, según género y tono</li>
+          <li>Hasta 200 páginas</li>
+          <li>PDF listo para imprenta o EPUB accesible</li>
+        </ul>
+        <a href="#contacto" class="btn btn--line pack__btn" data-pick="Esencial">Pedir presupuesto</a>
+      </article>
+      <article class="pack pack--star reveal" style="--d:.1s" data-pack="Integral">
+        <p class="pack__badge">El más elegido</p>
+        <p class="pack__tag">Libro completo</p>
+        <h3>Integral</h3>
+        <p class="pack__desc">Interior y portada con un mismo criterio visual, en papel y en digital.</p>
+        <ul>
+          <li>Todo lo del pack Esencial</li>
+          <li>Portada, lomo y contratapa</li>
+          <li>Imágenes de banco, si hacen falta</li>
+          <li>Impreso (KDP tapa blanda o imprenta) <b>y</b> EPUB para Kindle y otras tiendas</li>
+          <li>Hasta 300 páginas</li>
+          <li>Mockup 3D del libro</li>
+        </ul>
+        <a href="#contacto" class="btn btn--cream pack__btn" data-pick="Integral">Pedir presupuesto</a>
+      </article>
+      <article class="pack reveal" style="--d:.2s" data-pack="Premium">
+        <p class="pack__tag">Llave en mano</p>
+        <h3>Premium</h3>
+        <p class="pack__desc">Para autores y editoriales que salen a vender con todo listo.</p>
+        <ul>
+          <li>Todo lo del pack Integral</li>
+          <li>Un tercer formato: <b>tapa dura</b> o <b>PDF interactivo</b></li>
+          <li>Hasta 400 páginas</li>
+          <li>Rondas de correcciones ilimitadas</li>
+          <li>Kit de lanzamiento: banners para Facebook, X, LinkedIn y Amazon, y señalador</li>
+          <li>Asesoría para publicar en Amazon KDP</li>
+          <li>Cinco mockups 3D para la campaña</li>
+        </ul>
+        <a href="#contacto" class="btn btn--line pack__btn" data-pick="Premium">Pedir presupuesto</a>
+      </article>
+    </div>
+    <div class="addon reveal">
+      <svg aria-hidden="true"><use href="#gota"/></svg>
+      <p><b>Súmale corrección de textos.</b> Se agrega a cualquier pack, en el nivel que tu libro necesite: mínima, editorial o completa.</p>
+      <a href="#contacto" class="link-arrow" data-pick="Corrección">Consultar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="sec test" id="test">
+  <div class="wrap">
+    <div class="quiz reveal" id="quiz">
+      <div class="quiz__head">
+        <p class="eyebrow">Test rápido</p>
+        <h2>¿Qué pack necesita <em>tu </em><span class="nb"><em>libro</em>?</span></h2>
+        <p class="quiz__sub">Cuatro preguntas, menos de un minuto.</p>
+        <div class="quiz__bar"><span id="quizBar"></span></div>
+      </div>
+      <div class="quiz__body">
+        <fieldset class="q is-on" data-q="0">
+          <legend>¿En qué formato quieres publicar?</legend>
+          <button type="button" data-v="1">Solo impreso</button>
+          <button type="button" data-v="1">Solo ebook</button>
+          <button type="button" data-v="2">Impreso y ebook</button>
+          <button type="button" data-v="3">Tapa blanda, tapa dura o PDF interactivo, y ebook</button>
+        </fieldset>
+        <fieldset class="q" data-q="1">
+          <legend>¿Ya tienes la portada?</legend>
+          <button type="button" data-v="0">Sí, ya la tengo</button>
+          <button type="button" data-v="2">No, la necesito</button>
+        </fieldset>
+        <fieldset class="q" data-q="2">
+          <legend>¿Cuántas páginas tiene, más o menos?</legend>
+          <button type="button" data-v="1">Menos de 200</button>
+          <button type="button" data-v="2">Entre 200 y 300</button>
+          <button type="button" data-v="3">Más de 300</button>
+        </fieldset>
+        <fieldset class="q" data-q="3">
+          <legend>¿El texto ya está corregido?</legend>
+          <button type="button" data-v="0" data-c="no">Sí, está corregido</button>
+          <button type="button" data-v="0" data-c="si">No, necesita corrección</button>
+          <button type="button" data-v="0" data-c="tal vez">No estoy seguro</button>
+        </fieldset>
+        <div class="q q--result" data-q="4">
+          <svg class="quiz__drop" aria-hidden="true"><use href="#gota"/></svg>
+          <p class="eyebrow">Tu libro necesita</p>
+          <p class="quiz__pack" id="quizPack">Integral</p>
+          <p class="quiz__why" id="quizWhy"></p>
+          <div class="quiz__actions">
+            <a href="#contacto" class="btn btn--ink" id="quizGo">Pedir este presupuesto</a>
+            <button type="button" class="btn btn--line" id="quizAgain">Repetir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAYECTORIA ============ -->
+<section class="sec stats" aria-label="Trayectoria">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Trayectoria</p>
+      <h2 class="reveal">Más de veinte años <em>haciendo </em><span class="nb"><em>libros</em>.</span></h2>
+    </header>
+    <div class="stats__grid">
+      <div class="stat reveal"><b data-unit="años" data-count="20" data-prefix="+">0</b><span>de diseño editorial</span></div>
+      <div class="stat reveal" style="--d:.1s"><b data-unit="trabajos" data-count="220" data-prefix="+">0</b><span>entregados: libros, ebooks, revistas y agendas</span></div>
+      <div class="stat reveal" style="--d:.2s"><b data-unit="clientes" data-count="140" data-prefix="+">0</b><span>autores, editoriales e instituciones</span></div>
+      <div class="stat reveal" style="--d:.3s"><b data-unit="idiomas" data-count="3">0</b><span>español, portugués e inglés</span></div>
+    </div>
+    <p class="stats__where reveal">Autores y editoriales de Argentina, Uruguay, México, España, Brasil y Estados Unidos.</p>
+  </div>
+</section>
+
+<!-- ============ OPINIONES ============ -->
+<section class="sec opiniones" id="opiniones" aria-label="Opiniones de autores">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Lo que dicen los autores</p>
+      <h2 class="reveal">Libros terminados, <em>autores </em><span class="nb"><em>tranquilos</em>.</span></h2>
+    </header>
+    <div class="op-grid">
+      <figure class="op reveal">
+        <blockquote>«Tanto si eres como yo, que era la primera vez que me enfrentaba a un proyecto de publicación, como si no, <span class="tm">Tinta Mate</span> y la figura de Jose Marcelo te darán mucho más de lo que esperas: comunicación rápida, seria, directa, sencilla y sobre todo profesional. Te beneficias de su larga experiencia, no solo con un trabajo perfecto, sino con sus recomendaciones para cambios, mejoras, etc. Mi proyecto no era fácil, pero el resultado ha superado con creces mis expectativas. Me ha fidelizado.»</blockquote>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/8409959437" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/valbuena.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carlos Valbuena</b><span><em>La brújula laboral</em></span></span></figcaption>
+      </figure>
+      <figure class="op reveal" style="--d:0.1s">
+        <blockquote>«Muy buena experiencia trabajando con Marcelo, de <span class="tm">Tinta Mate</span>. Se ocupó de la corrección, edición y maquetación de mi libro, acompañando todo el proceso hasta dejarlo listo para publicar. Fue un trabajo largo, con varias correcciones y ajustes, y siempre respondió con mucha paciencia, buena predisposición y atención a los detalles. Quedé muy conforme con el resultado final. Súper recomendable.»</blockquote>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/B0HMF7F7YC" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/arborea.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Marcelo Cámpora</b><span><em>Arbórea</em></span></span></figcaption>
+      </figure>
+      <figure class="op reveal" style="--d:0.2s">
+        <blockquote>«Entendieron perfectamente la visión del libro y lograron traducirla en un diseño limpio, coherente y alineado con la identidad que buscábamos transmitir. Destaco su atención al detalle, la calidad técnica, el cumplimiento en los tiempos de entrega y su disposición para hacer ajustes con actitud colaborativa. El resultado final superó mis expectativas.»</blockquote>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/B0G38N2K42" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/dennyson.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Dennyson León</b><span><em>Mucho negocio, poca vida</em></span></span></figcaption>
+      </figure>
+      <figure class="op reveal" style="--d:0.3s">
+        <blockquote>«Trabajar con Jose ha sido una experiencia maravillosa. Ha realizado el trabajo tal y como esperaba, superando las expectativas. Cualquier cambio que le he pedido, lo ha hecho al momento. Sin duda volveré a trabajar con él.»</blockquote>
+        <figcaption><span class="op__tapa"><img src="assets/img/tapas/sonia.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></span><span class="op__quien"><b>Sonia Martin</b><span><em>Crea tu proyecto de vida</em></span></span></figcaption>
+      </figure>
+      <figure class="op reveal" style="--d:0.3s">
+        <blockquote>«El mejor maquetador que me he podido encontrar. Un lujo trabajar con él: experto, paciente y con mucho conocimiento. Si no sabe algo, se informa y eso facilita muchísimo el camino. Lo recomiendo 100x100.»</blockquote>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/B0DW3R2BRQ" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/juanita.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Davinia Hattchuel</b><span><em>Juanita en el cosmos</em></span></span></figcaption>
+      </figure>
+      <figure class="op reveal" style="--d:0.3s">
+        <blockquote>«Estoy feliz con el excelente trabajo de José Marcelo. Tiene una gran atención al detalle y su trabajo ha sido inmejorable. Buena comunicación también. Siempre trabajaré con él para temas de maquetación.»</blockquote>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/1739749650" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/moreno.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carmen Moor</b><span><em>Maternar en plural</em></span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="sec faq" id="preguntas">
+  <div class="wrap faq__grid">
+    <header class="sec-head">
+      <p class="eyebrow reveal">Preguntas frecuentes</p>
+      <h2 class="reveal">Lo que suelen <em>preguntar</em> los autores.</h2>
+    </header>
+    <div class="faq__list">
+      <details class="reveal"><summary>¿Puedo contratar desde otro país?</summary><p>Sí. Todo el trabajo es a distancia, con autores y editoriales de Argentina, Uruguay, México, España, Brasil y Estados Unidos, en español, portugués e inglés.</p></details>
+      <details class="reveal"><summary>¿Cuánto tarda un libro?</summary><p>Depende de la extensión, de si lleva corrección y de la cantidad de imágenes o tablas. El presupuesto incluye un calendario con la fecha de cada entrega.</p></details>
+      <details class="reveal"><summary>¿Qué exige la normativa europea para los ebooks?</summary><p>Desde el 28 de junio de 2025, la Ley Europea de Accesibilidad pide que los ebooks que se venden en la Unión Europea sean accesibles. Los EPUB de <span class="tm">Tinta Mate</span> se entregan con metadatos de accesibilidad, textos alternativos en las imágenes, títulos con estructura y orden de lectura correcto, según EPUB Accessibility 1.1.</p></details>
+      <details class="reveal"><summary>¿Para qué sirve un PDF interactivo?</summary><p>Para libros que se usan en pantalla: workbooks con campos para completar, guías con índice navegable, enlaces y botones, o ediciones especiales como la de <i>El camino a ser padres</i>.</p></details>
+      <details class="reveal"><summary>¿Se pueden hacer libros en tapa dura?</summary><p>Sí. La cubierta se calcula para tapa dura (cartón, lomo, bisagra, ceja y vuelta) según la cantidad de páginas y el papel, y se ajusta con las medidas que confirme la imprenta o Amazon KDP.</p></details>
+      <details class="reveal"><summary>¿Necesito ISBN?</summary><p>Para KDP no es obligatorio; para imprenta y librerías suele serlo. Hay orientación sobre el trámite según tu país y el código de barras de la contratapa va incluido.</p></details>
+      <details class="reveal"><summary>¿Y si mi libro no encaja en ningún pack?</summary><p>Mejor. Los packs son un punto de partida: libros ilustrados, workbooks, manuales técnicos, agendas o colecciones se presupuestan a medida.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec contacto" id="contacto">
+  <div class="wrap contacto__grid">
+    <div class="contacto__text">
+      <p class="eyebrow reveal">Contacto</p>
+      <h2 class="reveal">Hablemos de <em>tu </em><span class="nb"><em>libro</em>.</span></h2>
+      <p class="reveal">La respuesta llega con un presupuesto detallado y sin cargo. Si tienes el manuscrito a mano, menciónalo en el mensaje.</p>
+      <ul class="contacto__data reveal">
+        <li><span>Correo</span><a data-correo href="#contacto">tintamate.editorial (arroba) gmail.com</a></li>
+        <li><span>Behance</span><a href="https://www.behance.net/tintamate" target="_blank" rel="noopener">behance.net/tintamate</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/josemjourdan/" target="_blank" rel="noopener">José Marcelo Jourdan</a></li>
+        <li><span>Base</span>Argentina · trabajo a distancia</li>
+      </ul>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div class="field"><input id="f-nombre" name="nombre" required maxlength="80" placeholder=" " autocomplete="name"><label for="f-nombre">Nombre</label></div>
+      <div class="field"><input id="f-email" name="email" type="email" required maxlength="120" placeholder=" " autocomplete="email"><label for="f-email">Correo electrónico</label></div>
+      <div class="field-row">
+        <div class="field field--select">
+          <select id="f-servicio" name="servicio" required>
+            <option value="" disabled selected hidden></option>
+            <option>Pack Esencial</option><option>Pack Integral</option><option>Pack Premium</option>
+            <option>Corrección</option><option>Solo portada</option><option>Tapa dura</option><option>Ebook / Kindle</option><option>PDF interactivo</option><option>Otro proyecto</option>
+          </select>
+          <label for="f-servicio">¿Qué necesitas?</label>
+        </div>
+        <div class="field"><input id="f-paginas" name="paginas" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" placeholder=" "><label for="f-paginas">Páginas aprox.</label></div>
+      </div>
+      <div class="field"><textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="3000" placeholder=" "></textarea><label for="f-mensaje">Tu libro en pocas palabras</label></div>
+      <input type="text" name="_gotcha" class="hp" aria-label="No completar" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn--ink btn--wide"><span>Enviar consulta</span></button>
+      <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <a href="#inicio" class="logo-big" aria-label="Volver arriba"><svg><use href="#gota"/></svg><span><b>tinta</b>mate</span></a>
+    <p class="footer__tag">Del manuscrito al libro <em>publicado</em>.</p>
+    <nav class="footer__nav" aria-label="Pie"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#packs">Packs</a><a href="#contacto">Contacto</a></nav>
+    <p class="footer__copy">© <span id="year">2026</span> <span class="tm">Tinta Mate</span> · Estudio editorial en Argentina, para todo el mundo hispanohablante.</p>
+  </div>
+</footer>
+
+<a href="#contacto" class="fab" id="fab" aria-label="Pedir presupuesto"><svg aria-hidden="true"><use href="#gota"/></svg><span>Presupuesto</span></a>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lbClose" aria-label="Cerrar">×</button>
+  <img id="lbImg" alt="">
+  <div class="lightbox__cap"><p class="eyebrow" id="lbCat"></p><h3 id="lbTitle"></h3><p id="lbSub"></p></div>
+</dialog>
+
+<script src="assets/js/main.js?v=19"></script>
+</body>
+</html>
