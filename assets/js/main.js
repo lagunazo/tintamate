@@ -6,7 +6,7 @@
      Para que el formulario envíe los mensajes por correo sin abrir el programa de correo del visitante,
      crear un formulario gratuito en https://formspree.io y pegar acá su dirección (https://formspree.io/f/xxxxxx).
      Si queda vacío, el botón abre un correo ya redactado dirigido a EMAIL. */
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://formspree.io/f/xvzwbeal";
   // El correo se arma acá y no figura entero en el HTML: los robots que juntan direcciones para spam no lo leen.
   const EMAIL = ["info", "tintamate.com"].join("@");
 
