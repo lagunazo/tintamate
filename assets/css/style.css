@@ -931,3 +931,5 @@ h1 em, h2 em, h3 em { font-family: var(--display); font-weight: 400; font-style:
   .medida { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
 }
 @media (max-width: 600px) { .addon { flex-wrap: wrap; padding: 20px; } .addon p { flex: 1 1 calc(100% - 50px); } .addon .link-arrow { margin-left: 48px; } }
+
+@media (min-width: 900px) { .srv--ancho { grid-column: 1 / -1; } .srv--ancho p { max-width: 62em; } }
