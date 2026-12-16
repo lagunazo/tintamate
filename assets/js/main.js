@@ -514,7 +514,7 @@
   $$("[data-count]").forEach(el => countIO.observe(el));
 
   /* ---------- test: ¿qué pack necesita tu libro? ---------- */
-  const qs = $$(".q"), qBar = $("#quizBar");
+  const qs = $$("#quiz .q"), qBar = $("#quizBar");
   let qi = 0, score = 0, correccion = "no", picks = [];
   const goQ = n => {
     qs.forEach((q, k) => { q.classList.toggle("is-on", k === n); q.classList.toggle("is-past", k < n); });
@@ -545,7 +545,7 @@
     $("#quizGo").dataset.msg = "Hice el test de la web: " + picks.map(p => p.t).join(" · ") + ".";
     goQ(4);
   };
-  $("#quizAgain").addEventListener("click", () => { picks = []; correccion = "no"; $$(".q button").forEach(b => b.classList.remove("is-picked")); goQ(0); });
+  $("#quizAgain").addEventListener("click", () => { picks = []; correccion = "no"; $$("#quiz .q button").forEach(b => b.classList.remove("is-picked")); goQ(0); });
 
   // los botones de los packs y del test completan el formulario
   const sel = $("#f-servicio"), msg = $("#f-mensaje");
