@@ -18,6 +18,10 @@
     try { window.top.location.replace(window.self.location.href); }
     catch { document.documentElement.style.display = "none"; }
   }
+  // WhatsApp: el número también se arma acá, para que los robots no lo lean en el HTML.
+  const WHATSAPP = ["54", "9", "2241", "569741"].join("");
+  const saludo = encodeURIComponent("Hola, vi la web de Tinta Mate y quiero consultar por mi libro.");
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/${WHATSAPP}?text=${saludo}`; });
   document.querySelectorAll("[data-correo]").forEach(a => { a.href = "mailto:" + EMAIL; a.textContent = EMAIL; });
 
   const $ = (s, c = document) => c.querySelector(s);

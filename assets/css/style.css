@@ -560,6 +560,11 @@ i.fix { font-style: italic; }
 .fab { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: none; align-items: center; gap: 8px; padding: 7px 18px 7px 14px; border-radius: 999px; background: var(--tinta); color: var(--papel); text-decoration: none; font: 500 .9rem/1 var(--sans); box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); transform: translateY(120px); transition: transform .5s var(--ease); }
 .fab svg { width: 18px; height: 32px; fill: var(--acento); }
 .fab.is-on { transform: none; }
+.wa { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #25d366; box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); transition: transform .3s var(--ease); }
+.wa:hover, .wa:focus-visible { transform: scale(1.08); }
+.wa svg { width: 32px; height: 32px; }
+.wa__globo { fill: #fff; }
+.wa__tubo { fill: #1fa855; }
 
 /* ---------- visor ---------- */
 .lightbox { border: 0; padding: 0; background: none; max-width: min(1100px, 94vw); max-height: 92vh; overflow: visible; }
@@ -723,7 +728,7 @@ body::after {
   .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
   .quiz { gap: 30px; }
   .quiz__body { min-height: 360px; }
-  .fab { display: inline-flex; }
+  .fab { display: inline-flex; right: 80px; bottom: 20px; }
   .footer__grid { grid-template-columns: 1fr; }
   .manifiesto, .servicios, .caso, .antes, .trabajos, .stats, .proceso, .packs, .faq, .contacto { padding-block: 90px; }
   .test { padding-block: 80px; }
