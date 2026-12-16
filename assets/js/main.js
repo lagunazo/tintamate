@@ -123,7 +123,7 @@
   const startHero = () => {
     const at = (ms, fn) => setTimeout(fn, reduce ? 0 : ms);
     // entra el título; las hojas del manuscrito se abren en abanico y se vuelven tapas
-    at(250, () => hb.classList.add("is-set"));
+    at(80, () => hb.classList.add("is-set"));
     at(900, () => hb.classList.add("is-open"));
     at(2600, () => { hb.classList.add("is-bound"); setTimeout(() => hb.classList.add("is-moving"), 1900); });
   };
@@ -148,8 +148,8 @@
       document.body.classList.remove("is-loading");
       ready();
       sessionStorage.setItem("tm-visto", "1");
-      setTimeout(() => loader.remove(), 900);
-    }, 1900);
+      setTimeout(() => loader.remove(), 500);
+    }, 950);
   }
 
   /* ---------- cinta de portadas (velocidad según el scroll) ---------- */
