@@ -565,7 +565,7 @@
   let ultimoEnvio = 0;
   const limpiar = (v, max) => String(v || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
   const falsoOk = () => { form.classList.add("is-sent"); form.reset(); out.textContent = "Gracias. La respuesta con tu presupuesto llega muy pronto."; };
-  form.addEventListener("submit", async e => {
+  form.addEventListener("submit", e => {
     e.preventDefault();
     if (form._gotcha.value || Date.now() - formAbierto < MIN_MS) { falsoOk(); return; }
     if (Date.now() - ultimoEnvio < ESPERA_MS) { out.textContent = "Tu consulta ya salió. Si quieres agregar algo, espera un minuto y vuelve a enviar."; return; }
@@ -595,23 +595,17 @@
       out.textContent = "Se abrió tu programa de correo con el mensaje listo. Solo falta enviarlo.";
       return;
     }
+    // Envío clásico (no por fetch): así funciona el reCAPTCHA de Formspree, que muestra su pantalla de verificación.
+    Object.entries(d).forEach(([k, v]) => { form.elements[k].value = v; });
+    let asunto = form.elements._subject;
+    if (!asunto) { asunto = document.createElement("input"); asunto.type = "hidden"; asunto.name = "_subject"; form.append(asunto); }
+    asunto.value = "Consulta desde la web: " + d.servicio;
+    form.method = "post"; form.action = FORM_ENDPOINT;
     btn.textContent = "Enviando…";
-    try {
-      const fd = new FormData();
-      Object.entries(d).forEach(([k, v]) => fd.append(k, v));
-      fd.append("_subject", "Consulta desde la web: " + d.servicio);
-      fd.append("_gotcha", "");
-      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: fd, credentials: "omit", referrerPolicy: "strict-origin" });
-      if (!r.ok) throw 0;
-      form.classList.add("is-sent"); form.reset();
-      btn.textContent = "¡Recibido!";
-      out.textContent = "Gracias. La respuesta con tu presupuesto llega muy pronto.";
-    } catch {
-      ultimoEnvio = 0;
-      btn.textContent = "Enviar consulta";
-      out.innerHTML = `No se pudo enviar. Escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
-    }
+    form.submit();
   });
+  // Si el visitante vuelve con «atrás», el botón recupera su texto.
+  window.addEventListener("pageshow", () => { $("button[type=submit] span", form).textContent = "Enviar consulta"; });
   $$("input, textarea, select", form).forEach(f => f.addEventListener("input", () => f.closest(".field")?.classList.remove("is-bad")));
 
   /* ---------- motion graphics de imprenta ---------- */
