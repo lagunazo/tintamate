@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tintamate.com/sitemap.xml
