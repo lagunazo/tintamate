@@ -44,7 +44,7 @@
     ["ofelia", "Cambia tu pasado", "Ofelia Martínez"]
   ];
   const CINTA = ["leo", "valbuena", "caballeros", "jair", "fain", "juanita", "arborea", "alma", "plagas", "tierrabrava",
-    "ofelia", "bohorquez", "maison", "moreno", "olmedo", "rickelvis", "ciro", "buteler", "balderas", "camino"];
+    "ofelia", "bohorquez", "maison", "moreno", "olmedo", "rickelvis", "ciro", "buteler", "balderas"];
 
   const M = "assets/img/mesas/";
   // una imagen con «/» se toma desde assets/img/ (por ejemplo, casos/…)
