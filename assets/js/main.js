@@ -8,7 +8,7 @@
      Si queda vacío, el botón abre un correo ya redactado dirigido a EMAIL. */
   const FORM_ENDPOINT = "";
   // El correo se arma acá y no figura entero en el HTML: los robots que juntan direcciones para spam no lo leen.
-  const EMAIL = ["tintamate.editorial", "gmail.com"].join("@");
+  const EMAIL = ["info", "tintamate.com"].join("@");
 
   /* ---------- seguridad ----------
      1. Anti-encuadre: una página de phishing no puede mostrar el sitio dentro de un iframe propio
