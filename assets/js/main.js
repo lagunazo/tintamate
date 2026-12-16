@@ -557,7 +557,7 @@
     const b = e.target.closest("[data-pick]");
     if (!b) return;
     const p = b.dataset.pick;
-    sel.value = p === "Corrección" ? "Corrección" : "Pack " + p;
+    sel.value = [...sel.options].some(o => o.value === p) ? p : "Pack " + p;
     if (b.dataset.msg && !msg.value) msg.value = b.dataset.msg + " ";
   });
 

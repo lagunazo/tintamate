@@ -904,3 +904,30 @@ h1 em, h2 em, h3 em { font-family: var(--display); font-weight: 400; font-style:
 }
 @media (prefers-reduced-motion: reduce) { .vocab__track { display: none; } .mk { background-size: 100% 100%; } }
 .nb { white-space: nowrap; }
+
+/* ===== Evolución (prueba): recorridos, proceso, alcance de packs, ficha de caso ===== */
+.perf-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea-2); }
+.perf { display: flex; flex-direction: column; padding: 34px 30px 8px 0; }
+.perf + .perf { padding-left: 30px; border-left: 1px solid var(--linea); }
+.perf__n { font: italic 500 1.25rem/1 var(--display); font-variation-settings: "opsz" 11; color: var(--acento); margin: 0 0 18px; }
+.perf h3 { font-size: 1.75rem; }
+.perf p { color: var(--gris); font-size: 1rem; }
+.perf .perf__links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.perf__alt { font-size: .95rem; color: var(--gris); }
+.step__io { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 0; font-size: .92rem; }
+.step__io span { color: var(--gris); }
+.step__io b { display: block; font: 700 .7rem/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--verde); }
+.pack__no { font-size: .88rem; color: var(--gris); margin: -14px 0 22px; font-style: italic; }
+.pack--star .pack__no { color: rgba(248,244,238,.72); }
+.medida { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 30px; padding: 30px 32px; border: 1px solid var(--linea-2); background: var(--blanco); }
+.medida h3 { font-size: 2rem; margin-bottom: .25em; }
+.medida p:last-child { margin: 0; color: var(--gris); max-width: 42em; }
+.medida .btn { flex: none; }
+.caso__ficha { display: inline-block; margin-top: 18px; }
+.field label small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+@media (max-width: 900px) {
+  .perf-grid { grid-template-columns: 1fr; }
+  .perf, .perf + .perf { padding: 28px 0 22px; border-left: 0; border-bottom: 1px solid var(--linea); }
+  .medida { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
+}
+@media (max-width: 600px) { .addon { flex-wrap: wrap; padding: 20px; } .addon p { flex: 1 1 calc(100% - 50px); } .addon .link-arrow { margin-left: 48px; } }
