@@ -408,7 +408,7 @@
   // cada nota ilumina su corrección en el manuscrito
   // las dos versiones deben cortar las líneas en el mismo lugar: el tramo más angosto se ensancha
   // primero las comillas sueltas (.q) y después cada tramo entero
-  const antes = [...$$(".page--word .q", cmp), ...$$(".err", cmp)], despues = [...$$(".page--book .q", cmp), ...$$(".fix", cmp)];
+  const antes = [...$$(".page--word .comilla", cmp), ...$$(".err", cmp)], despues = [...$$(".page--book .comilla", cmp), ...$$(".fix", cmp)];
   const ancho = el => [...el.getClientRects()].reduce((s, r) => s + r.width, 0);
   const igualar = () => antes.forEach((a, i) => {
     const d = despues[i];

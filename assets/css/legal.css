@@ -1,0 +1,13 @@
+/* Páginas legales: sin tipografías externas */
+:root { --papel: #f8f4ee; --tinta: #1f1b1a; --gris: #3e3734; --verde: #445a28; --acento-osc: #b93a1c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Georgia, "Times New Roman", serif; }
+.legal { max-width: 44rem; margin: 0 auto; padding: 48px 22px 80px; }
+.legal h1 { font-size: 2.3rem; line-height: 1.15; margin: .4em 0 .2em; color: var(--verde); font-weight: 400; }
+.legal h2 { font: 700 .82rem/1.3 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--acento-osc); margin: 2.4em 0 .6em; }
+.legal p, .legal li { color: var(--gris); }
+.legal ul { padding-left: 1.2em; }
+.legal li { margin-bottom: .5em; }
+.legal a { color: var(--verde); }
+.legal__volver { font: 500 .9rem/1 system-ui, sans-serif; }
+.legal__fecha { font-size: .9rem; }

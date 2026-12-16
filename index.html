@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=37">
+<link rel="stylesheet" href="assets/css/style.css?v=38">
 </head>
 <body>
 
@@ -403,7 +403,7 @@
       <article class="srv reveal">
         <div class="srv__top"><span class="srv__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="40" rx="4"/><path d="M17 12h14M17 18h14M17 24h10"/><circle cx="24" cy="37" r="2"/></svg></span><span class="srv__n">04</span></div>
         <h3>EPUB accesible</h3>
-        <p>Ebooks que respetan el diseño del impreso y cumplen la Ley Europea de Accesibilidad, vigente desde junio de 2025: metadatos de accesibilidad, textos alternativos y orden de lectura según EPUB Accessibility 1.1.</p>
+        <p>Ebooks que respetan el diseño del impreso y se preparan según EPUB Accessibility 1.1, el estándar al que remite la Ley Europea de Accesibilidad (vigente desde junio de 2025): metadatos de accesibilidad, textos alternativos y orden de lectura.</p>
         <ul><li>EPUB validado</li><li>Normativa UE</li><li>Kindle</li></ul>
       </article>
       <article class="srv reveal" style="--d:.06s">
@@ -423,7 +423,8 @@
 </section>
 
 <!-- ============ CORRECCIÓN: ANTES Y DESPUÉS ============ -->
-<section class="sec antes" id="antes">
+<!-- Oculta (2026-12-15): muestra el manuscrito inédito de El alma parasitada. Volver a mostrar (quitar hidden) solo con el OK escrito de Javier Buteler Nuñez. -->
+<section class="sec antes" id="antes" hidden>
   <div class="wrap antes__grid">
     <div class="antes__text">
       <p class="eyebrow reveal">Corrección</p>
@@ -438,11 +439,10 @@
       <div class="mas-corr reveal">
         <p class="mas-corr__t">Otros manuscritos, otros problemas</p>
         <ul>
-          <li><b>Deja de intentar ser alguien.</b> Bloques repetidos en capítulos seguidos y términos que cambiaban de nombre: se cerró el montaje sin tocar la voz.</li>
-          <li><b>Arbórea.</b> Dos libros en uno y mucha prosa escrita con IA: se separó el ensayo del plan y se reescribió con frases propias.</li>
-          <li><b>La brújula laboral.</b> La promesa del libro llegaba recién en el capítulo 5: se adelantó, y se unificaron cifras y comillas.</li>
+          <li><b>Deja de intentar ser alguien.</b> Montaje de capítulos y términos unificados de principio a fin, sin tocar la voz.</li>
+          <li><b>Arbórea.</b> Ensayo y plan de acción en dos partes claras, con una prosa más directa.</li>
+          <li><b>La brújula laboral.</b> La propuesta del libro, al comienzo; cifras y comillas unificadas.</li>
         </ul>
-        <a class="gen__pdf" href="assets/pdf/tintamate_correccion.pdf" target="_blank" rel="noopener">Ver el portafolio de corrección <small>PDF · 0,5 MB</small></a>
       </div>
     </div>
     <div class="compare reveal" id="compare" style="--pos:50%">
@@ -671,7 +671,7 @@
     <div class="op-grid">
       <figure class="op reveal">
         <blockquote>«Tanto si eres como yo, que era la primera vez que me enfrentaba a un proyecto de publicación, como si no, <span class="tm">Tinta Mate</span> y la figura de Jose Marcelo te darán mucho más de lo que esperas: comunicación rápida, seria, directa, sencilla y sobre todo profesional. Te beneficias de su larga experiencia, no solo con un trabajo perfecto, sino con sus recomendaciones para cambios, mejoras, etc. Mi proyecto no era fácil, pero el resultado ha superado con creces mis expectativas. Me ha fidelizado.»</blockquote>
-        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/8409959437" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/valbuena.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carlos Valbuena</b><span><em>La brújula laboral</em></span></span></figcaption>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/8409959437" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/valbuena.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carlos V. Balaguer</b><span><em>La brújula laboral</em></span></span></figcaption>
       </figure>
       <figure class="op reveal" style="--d:0.1s">
         <blockquote>«Muy buena experiencia trabajando con Marcelo, de <span class="tm">Tinta Mate</span>. Se ocupó de la corrección, edición y maquetación de mi libro, acompañando todo el proceso hasta dejarlo listo para publicar. Fue un trabajo largo, con varias correcciones y ajustes, y siempre respondió con mucha paciencia, buena predisposición y atención a los detalles. Quedé muy conforme con el resultado final. Súper recomendable.»</blockquote>
@@ -687,11 +687,11 @@
       </figure>
       <figure class="op reveal" style="--d:0.3s">
         <blockquote>«El mejor maquetador que me he podido encontrar. Un lujo trabajar con él: experto, paciente y con mucho conocimiento. Si no sabe algo, se informa y eso facilita muchísimo el camino. Lo recomiendo 100x100.»</blockquote>
-        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/B0DW3R2BRQ" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/juanita.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Davinia Hattchuel</b><span><em>Juanita en el cosmos</em></span></span></figcaption>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/B0DW3R2BRQ" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/juanita.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Davinia Hatchuell</b><span><em>Juanita en el cosmos</em></span></span></figcaption>
       </figure>
       <figure class="op reveal" style="--d:0.3s">
         <blockquote>«Estoy feliz con el excelente trabajo de José Marcelo. Tiene una gran atención al detalle y su trabajo ha sido inmejorable. Buena comunicación también. Siempre trabajaré con él para temas de maquetación.»</blockquote>
-        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/1739749650" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/moreno.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carmen Moor</b><span><em>Maternar en plural</em></span></span></figcaption>
+        <figcaption><a class="op__tapa" href="https://www.amazon.com/dp/1739749650" target="_blank" rel="noopener" aria-label="Ver el libro en Amazon"><img src="assets/img/tapas/moreno.webp" alt="" loading="lazy" decoding="async" width="560" height="840"></a><span class="op__quien"><b>Carmen Moreno</b><span><em>Maternar en plural</em></span></span></figcaption>
       </figure>
     </div>
   </div>
@@ -747,6 +747,7 @@
       <div class="field"><textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="3000" placeholder=" "></textarea><label for="f-mensaje">Tu libro en pocas palabras</label></div>
       <input type="text" name="_gotcha" class="hp" aria-label="No completar" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn btn--ink btn--wide"><span>Enviar consulta</span></button>
+      <p class="form__legal">Al enviar, aceptas que tus datos se usen solo para responder tu consulta. <a href="privacidad.html">Política de privacidad</a>.</p>
       <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -758,7 +759,7 @@
   <div class="wrap footer__grid">
     <a href="#inicio" class="logo-big" aria-label="Volver arriba"><svg><use href="#gota"/></svg><span><b>tinta</b>mate</span></a>
     <p class="footer__tag">Del manuscrito al libro <em>publicado</em>.</p>
-    <nav class="footer__nav" aria-label="Pie"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#packs">Packs</a><a href="#contacto">Contacto</a></nav>
+    <nav class="footer__nav" aria-label="Pie"><a href="privacidad.html">Privacidad</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#packs">Packs</a><a href="#contacto">Contacto</a></nav>
     <p class="footer__copy">© <span id="year">2026</span> <span class="tm">Tinta Mate</span> · Estudio editorial en Argentina, para todo el mundo hispanohablante.</p>
   </div>
 </footer>
@@ -773,6 +774,6 @@
   <div class="lightbox__cap"><p class="eyebrow" id="lbCat"></p><h3 id="lbTitle"></h3><p id="lbSub"></p></div>
 </dialog>
 
-<script src="assets/js/main.js?v=24"></script>
+<script src="assets/js/main.js?v=25"></script>
 </body>
 </html>
